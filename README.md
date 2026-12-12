@@ -53,6 +53,9 @@ Frontend runs on http://localhost:5173
 - Local: mongodb://127.0.0.1:27017/women_safety_sos
 - Atlas: use your connection string and configure network access.
 
+## Deploy to Render
+This repository includes a Render Blueprint (`render.yaml`) for the API and Vite frontend. In Render, create a new Blueprint from this GitHub repository and provide the `MONGO_URI` value when prompted. Use a MongoDB Atlas connection string and allow Render to connect in the Atlas network settings. Render generates the JWT secret and wires the frontend/API URLs automatically. Configure SMTP and Twilio environment variables in the API service if you want email or SMS notifications.
+
 ## API Endpoints
 See backend routes: /api/auth, /api/contacts, /api/sos, /api/alerts, /api/dashboard, /api/health.
 
