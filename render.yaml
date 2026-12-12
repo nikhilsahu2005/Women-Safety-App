@@ -26,7 +26,10 @@ services:
     staticPublishPath: dist
     envVars:
       - key: VITE_API_URL
-        value: https://women-safety-sos-api.onrender.com
+        fromService:
+          type: web
+          name: women-safety-sos-api
+          envVarKey: RENDER_EXTERNAL_URL
     routes:
       - type: rewrite
         source: /*

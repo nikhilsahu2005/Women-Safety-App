@@ -20,10 +20,18 @@ const app = express();
 const server = http.createServer(app);
 
 const FRONTEND_URL = process.env.FRONTEND_URL || 'http://localhost:5173';
+const configuredFrontendOrigins = FRONTEND_URL.split(',').map((url) => url.trim());
+const isAllowedFrontendOrigin = (origin, callback) => {
+  const isRenderFrontend = /^https:\/\/women-safety-sos-frontend(?:-[a-z0-9]+)?\.onrender\.com$/i.test(origin || '');
+  if (!origin || configuredFrontendOrigins.includes(origin) || isRenderFrontend) {
+    return callback(null, true);
+  }
+  return callback(new Error('Origin is not allowed by CORS'));
+};
 
 const io = new Server(server, {
   cors: {
-    origin: FRONTEND_URL,
+    origin: isAllowedFrontendOrigin,
     credentials: true,
   },
 });
@@ -60,7 +68,7 @@ app.set('io', io);
 app.use(helmet({ crossOriginResourcePolicy: { policy: 'cross-origin' } }));
 app.use(
   cors({
-    origin: FRONTEND_URL,
+    origin: isAllowedFrontendOrigin,
     credentials: true,
   })
 );
